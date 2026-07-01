@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy National Doctors Day, Dr. Saumya Valand! ❤️</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Canvas Confetti for celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Background Music Element -->
+  <!-- Copy your song file as song.mp3 into public/ directory, or replace this src with your music link! -->
+  <audio id="bg-music" src="song.mp3" loop></audio>
+
+  <!-- Background Heart Canvas for particle effects -->
+  <canvas id="heart-canvas"></canvas>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="logo">
+      <i data-lucide="activity" class="pulse-icon"></i>
+      <span>Paging Dr. Love</span>
+    </div>
+    <div class="nav-links">
+      <a href="#hero">Vitals</a>
+      <a href="#diagnosis">Diagnosis</a>
+      <a href="#pharmacy">Love Rx</a>
+      <a href="#letter">Appreciation</a>
+    </div>
+    <button class="music-toggle" id="music-toggle-btn" aria-label="Toggle Interactivity Sound">
+      <i data-lucide="volume-x" id="volume-icon"></i>
+    </button>
+  </header>
+
+  <!-- Section 1: Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-container">
+      <div class="hospital-badge">
+        <i data-lucide="heart" class="heart-pulse-icon"></i>
+        <span>NATIONAL DOCTORS DAY • JULY 1ST</span>
+      </div>
+      
+      <!-- Personalized Profile Photo -->
+      <div class="profile-avatar-container">
+        <img src="saumya.jpg" alt="Dr. Saumya Valand" class="profile-avatar">
+        <div class="pulse-ring"></div>
+      </div>
+      
+      <h1 class="hero-title animate-title">
+        Paging Dr. Saumya Valand <br>
+        <span class="gradient-text">My Favorite Doctor</span>
+      </h1>
+      
+      <p class="hero-subtitle">
+        You save lives daily, cure patients with patience, and manage to bypass all security to steal my heart. Let's run a quick clinical evaluation on us!
+      </p>
+
+      <!-- Animated Live ECG Card -->
+      <div class="ecg-card">
+        <div class="ecg-header">
+          <div class="ecg-status">
+            <span class="status-dot blink"></span>
+            <span class="status-text">PATIENT VITALS: STABLE</span>
+          </div>
+          <div class="ecg-readout">
+            <span class="bpm-num" id="bpm-val">72</span>
+            <span class="bpm-label">BPM</span>
+          </div>
+        </div>
+        <div class="ecg-graph-wrapper">
+          <canvas id="ecg-canvas"></canvas>
+        </div>
+        <div class="ecg-footer">
+          <span>Pulse: Strong ❤️</span>
+          <span>Oxygen: 100% (Breathless around you)</span>
+        </div>
+      </div>
+
+      <div class="cta-buttons">
+        <a href="#diagnosis" class="btn btn-primary">
+          <i data-lucide="clipboard-list"></i> Start Diagnosis
+        </a>
+        <a href="#pharmacy" class="btn btn-secondary">
+          <i data-lucide="pill"></i> Open Love Pharmacy
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Diagnosis Dashboard -->
+  <section id="diagnosis" class="diagnosis-section">
+    <div class="section-badge">
+      <i data-lucide="stethoscope"></i>
+      <span>DIAGNOSTIC UNIT</span>
+    </div>
+    <h2 class="section-title">Evaluate Your Symptoms</h2>
+    <p class="section-desc">Select all symptoms you've been experiencing lately to generate your official Doctors Day prescription.</p>
+
+    <div class="symptom-board">
+      <div class="symptom-grid">
+        <div class="symptom-card" data-symptom="s1">
+          <div class="card-tick">
+            <i data-lucide="check"></i>
+          </div>
+          <div class="symptom-icon-wrapper">
+            <i data-lucide="zap"></i>
+          </div>
+          <h3>Acute Butterflies</h3>
+          <p>Sudden fluttering sensations in stomach when thinking about or seeing Jenil.</p>
+        </div>
+
+        <div class="symptom-card" data-symptom="s2">
+          <div class="card-tick">
+            <i data-lucide="check"></i>
+          </div>
+          <div class="symptom-icon-wrapper">
+            <i data-lucide="smile"></i>
+          </div>
+          <h3>Involuntary Smiling</h3>
+          <p>Compulsively smiling at your phone while reading texts mid-round or on break.</p>
+        </div>
+
+        <div class="symptom-card" data-symptom="s3">
+          <div class="card-tick">
+            <i data-lucide="check"></i>
+          </div>
+          <div class="symptom-icon-wrapper">
+            <i data-lucide="activity"></i>
+          </div>
+          <h3>Tachycardia</h3>
+          <p>Heart speed increases dramatically (or skips a beat) when Jenil walks into the room.</p>
+        </div>
+
+        <div class="symptom-card" data-symptom="s4">
+          <div class="card-tick">
+            <i data-lucide="check"></i>
+          </div>
+          <div class="symptom-icon-wrapper">
+            <i data-lucide="brain"></i>
+          </div>
+          <h3>Attention Deficit</h3>
+          <p>Frequent mental drift thinking about dinner dates or cuddles when studying research papers.</p>
+        </div>
+
+        <div class="symptom-card" data-symptom="s5">
+          <div class="card-tick">
+            <i data-lucide="check"></i>
+          </div>
+          <div class="symptom-icon-wrapper">
+            <i data-lucide="battery-charging"></i>
+          </div>
+          <h3>Oxytocin Depletion</h3>
+          <p>An intense, urgent craving for tight hugs after completing an extra-long night shift.</p>
+        </div>
+
+        <div class="symptom-card" data-symptom="s6">
+          <div class="card-tick">
+            <i data-lucide="check"></i>
+          </div>
+          <div class="symptom-icon-wrapper">
+            <i data-lucide="trophy"></i>
+          </div>
+          <h3>Chronic Physician Pride</h3>
+          <p>Being an absolute superstar doctor who makes her boyfriend incredibly proud every single day.</p>
+        </div>
+      </div>
+
+      <div class="diagnose-action">
+        <button id="diagnose-btn" class="btn btn-primary btn-large glow-btn" disabled>
+          <i data-lucide="microscope"></i> Analyze Symptoms
+        </button>
+        <span class="helper-text">*Select at least one symptom to process diagnostic data</span>
+      </div>
+    </div>
+
+    <!-- Diagnostic Terminal Console Loader -->
+    <div id="terminal-overlay" class="terminal-overlay hidden">
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">Jenil's Cardiovascular Analyzer v2.0</span>
+        </div>
+        <div class="terminal-body" id="terminal-body-text">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Prescription Output Modal -->
+    <div id="prescription-modal" class="modal-overlay hidden">
+      <div class="prescription-pad">
+        <button class="close-modal-btn" id="close-rx-btn">&times;</button>
+        <div class="rx-header">
+          <div class="doc-info">
+            <h2>Dr. Jenil Mehta</h2>
+            <p>Romantic Cardiologist & Full-Time Supporter</p>
+            <p>Specialty: Loving You Forever</p>
+          </div>
+          <div class="rx-logo">
+            <i data-lucide="heart-handshake"></i>
+          </div>
+        </div>
+        <hr class="rx-divider">
+        <div class="rx-patient-info">
+          <div><strong>PATIENT:</strong> <span class="rx-underline">Dr. Saumya Valand</span></div>
+          <div><strong>DATE:</strong> <span class="rx-underline">July 1, 2026</span></div>
+          <div><strong>DIAGNOSIS:</strong> <span class="rx-underline highlight-rx">Acute & Incurable Lovestruck Syndrome (ALS)</span></div>
+        </div>
+        <div class="rx-symbol">℞</div>
+        <div class="rx-treatment-list">
+          <ol>
+            <li>
+              <strong>Hug Therapy (100mg)</strong>
+              <p>Take immediately after long duties or stressful encounters. Hold for safe amounts of oxytocin release.</p>
+            </li>
+            <li>
+              <strong>Forehead Kisses (Pro Re Nata - As needed)</strong>
+              <p>Apply to forehead directly before sleep and right after waking up. Prevents over-worrying.</p>
+            </li>
+            <li>
+              <strong>Dopamine Dates (500mg)</strong>
+              <p>Consume at least twice a week. Includes rich dinners, long talks, and zero talks about hospital administration.</p>
+            </li>
+            <li>
+              <strong>Unconditional Supporter Subcutaneous</strong>
+              <p>Guaranteed 24/7 listening service, late-night hot coffee delivery, and endless back rubs. Refills: Lifetime.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="rx-footer">
+          <div class="rx-seal">
+            <i data-lucide="heart"></i>
+            <span>APPROVED RX</span>
+          </div>
+          <div class="rx-signature">
+            <span class="sig-font">Jenil Mehta</span>
+            <hr class="sig-line">
+            <span>Authorized Signature</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Love Pharmacy (Medicine Shelf) -->
+  <section id="pharmacy" class="pharmacy-section">
+    <div class="section-badge">
+      <i data-lucide="pill"></i>
+      <span>LOVE RX DISPENSARY</span>
+    </div>
+    <h2 class="section-title">The Virtual Pharmacy</h2>
+    <p class="section-desc">Click on each clinical bottle to retrieve your custom, curated medication dose (guaranteed to raise serotonin levels).</p>
+
+    <div class="pharmacy-cabinet">
+      <div class="shelf">
+        <div class="shelf-glass"></div>
+        <div class="bottle-grid">
+          
+          <div class="pill-bottle color-cyan" data-med="m1">
+            <div class="cap"></div>
+            <div class="bottle-body">
+              <div class="label">
+                <span class="label-name">Dopamine</span>
+                <span class="label-strength">100% PURE</span>
+              </div>
+              <div class="liquid"></div>
+            </div>
+            <span class="bottle-caption">Serotonin & Mood</span>
+          </div>
+
+          <div class="pill-bottle color-pink" data-med="m2">
+            <div class="cap"></div>
+            <div class="bottle-body">
+              <div class="label">
+                <span class="label-name">Amiodarone</span>
+                <span class="label-strength">HEART RATE</span>
+              </div>
+              <div class="liquid"></div>
+            </div>
+            <span class="bottle-caption">Cardio-Stabilizer</span>
+          </div>
+
+          <div class="pill-bottle color-purple" data-med="m3">
+            <div class="cap"></div>
+            <div class="bottle-body">
+              <div class="label">
+                <span class="label-name">CPR Rescue</span>
+                <span class="label-strength">EMERGENCY</span>
+              </div>
+              <div class="liquid"></div>
+            </div>
+            <span class="bottle-caption">Revival Kit</span>
+          </div>
+
+          <div class="pill-bottle color-gold" data-med="m4">
+            <div class="cap"></div>
+            <div class="bottle-body">
+              <div class="label">
+                <span class="label-name">Vit-L Capsule</span>
+                <span class="label-strength">DAILY DOSE</span>
+              </div>
+              <div class="liquid"></div>
+            </div>
+            <span class="bottle-caption">Multivitamins</span>
+          </div>
+
+        </div>
+      </div>
+      <div class="shelf-shadow"></div>
+    </div>
+
+    <!-- Medicine Detail Modal -->
+    <div id="med-modal" class="modal-overlay hidden">
+      <div class="med-card">
+        <button class="close-modal-btn" id="close-med-btn">&times;</button>
+        <div id="med-icon-container" class="med-modal-icon"></div>
+        <h2 id="med-title" class="med-modal-title"></h2>
+        <div class="med-indications">
+          <strong>Indications:</strong> <span id="med-indication-text"></span>
+        </div>
+        <hr class="med-divider">
+        <div class="med-body">
+          <p id="med-message"></p>
+        </div>
+        <div class="med-warnings">
+          <div><i data-lucide="alert-triangle"></i> WARNING: Side effects include spontaneous blushing, crying of happiness, and instant love outbursts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Deep Appreciation Letter -->
+  <section id="letter" class="letter-section">
+    <div class="section-badge">
+      <i data-lucide="mail-open"></i>
+      <span>SPECIAL CORRESPONDENCE</span>
+    </div>
+    
+    <div class="letter-container">
+      <div class="stethoscope-deco">
+        <i data-lucide="stethoscope"></i>
+      </div>
+      
+      <h2 class="letter-heading">To My Incredible Doctor, Dr. Saumya Valand,</h2>
+      
+      <div class="letter-content">
+        <p>Being a doctor is more than just a job or a degree; it represents an incredible depth of character, hard work, and endless resilience. I watch you take on stressful caseloads, long night calls, and intense studying, yet you carry it all with such immense elegance and grace.</p>
+        <p>I know how exhausting it is. I see standard schedules get completely disrupted and plans adjusted because duty calls. But I want you to know how deeply I admire your dedication. Every time you dress in your scrubs or put on your stethoscope, you aren't just a professional doing her job—you're a hero bringing healing and comfort to others.</p>
+        <p>Thank you for letting me be your safe harbor. Thank you for making my heart secure even while you spend your days healing everyone else's. I am so incredibly proud of you, today on National Doctors Day and every other day of the year.</p>
+        <p class="love-closing">Happy National Doctors Day, my love. 💖</p>
+      </div>
+
+      <div class="letter-footer">
+        <div class="letter-date">July 1, 2026</div>
+        <div class="letter-signature">
+          <span>Forever Yours,</span>
+          <span class="custom-signature">Jenil Mehta</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <p>Created with Love by <span class="author-name">Jenil Mehta</span> for his Favorite Doctor.</p>
+    <p class="copyright">&copy; 2026. All rights (and hearts) reserved.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

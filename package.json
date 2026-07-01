@@ -1,0 +1,16 @@
+{
+  "name": "love-doctors-day",
+  "version": "1.0.0",
+  "description": "Surprise website for National Doctors Day",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
